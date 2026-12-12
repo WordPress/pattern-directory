@@ -77,7 +77,7 @@ class PatternParser {
 	 * @return array Extracted strings.
 	 */
 	public function block_parser_to_strings( array $block ): array {
-		$parser = $this->parsers[ $block['blockName'] ] ?? $this->fallback;
+		$parser = $this->parsers[ $block['blockName'] ?? '' ] ?? $this->fallback;
 
 		$strings = $parser->to_strings( $block );
 
@@ -96,7 +96,7 @@ class PatternParser {
 	 * @return array Updated block.
 	 */
 	public function block_parser_replace_strings( array &$block, array $replacements ): array {
-		$parser = $this->parsers[ $block['blockName'] ] ?? $this->fallback;
+		$parser = $this->parsers[ $block['blockName'] ?? '' ] ?? $this->fallback;
 		$block  = $parser->replace_strings( $block, $replacements );
 
 		foreach ( $block['innerBlocks'] as &$inner_block ) {
