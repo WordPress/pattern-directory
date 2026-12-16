@@ -52,3 +52,18 @@ function skip_oembed_discovery( $result, string $url ) {
 	return _wp_oembed_get_object()->get_provider( $url, array( 'discover' => false ) ) ? null : false;
 }
 add_filter( 'pre_oembed_result', __NAMESPACE__ . '\skip_oembed_discovery', 20, 2 );
+
+/**
+ * Keeps embed previews in the editor to registered oEmbed providers too.
+ *
+ * @param array $endpoints The registered REST routes.
+ *
+ * @return array The routes, with discovery always off for the oEmbed proxy.
+ */
+function skip_oembed_proxy_discovery( array $endpoints ): array {
+	$endpoints['/oembed/1.0/proxy'][0]['args']['discover']['default']           = false;
+	$endpoints['/oembed/1.0/proxy'][0]['args']['discover']['sanitize_callback'] = '__return_false';
+
+	return $endpoints;
+}
+add_filter( 'rest_endpoints', __NAMESPACE__ . '\skip_oembed_proxy_discovery' );

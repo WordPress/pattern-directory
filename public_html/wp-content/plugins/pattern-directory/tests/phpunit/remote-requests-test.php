@@ -102,4 +102,19 @@ class Remote_Requests_Test extends \WP_UnitTestCase {
 	public function test_oembed_retrieves_only_registered_providers( string $url, ?bool $expected ): void {
 		$this->assertSame( $expected, apply_filters( 'pre_oembed_result', null, $url, array() ) );
 	}
+
+	/**
+	 * Embed previews in the editor are limited to registered providers, even when asked to look further.
+	 */
+	public function test_oembed_proxy_does_not_discover(): void {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+
+		$request = new \WP_REST_Request( 'GET', '/oembed/1.0/proxy' );
+		$request->set_param( 'url', 'http://192.0.2.1/' );
+		$request->set_param( 'discover', true );
+
+		rest_do_request( $request );
+
+		$this->assertFalse( $request->get_param( 'discover' ) );
+	}
 }
