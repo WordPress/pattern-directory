@@ -159,6 +159,7 @@ class Pattern_Content_Validation_Test extends WP_UnitTestCase {
 			array( 'rest_pattern_disallowed_blocks', "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:shortcode -->[gallery]<!-- /wp:shortcode --></div>\n<!-- /wp:group -->" ),
 			// `core/pattern` splices in another pattern by slug on render, the indirection `core/block` is blocked for.
 			array( 'rest_pattern_disallowed_blocks', "$three_paragraphs\n\n<!-- wp:pattern {\"slug\":\"core/example\"} /-->" ),
+			array( 'rest_pattern_disallowed_blocks', "$three_paragraphs\n\n<!-- wp:rss {\"feedURL\":\"https://wordpress.org/news/feed/\"} /-->" ),
 			// A `\n\n` inside a delimiter still parses in stored content; normalising it away must not hide the block.
 			array( 'rest_pattern_disallowed_blocks', "$three_paragraphs\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:shortcode\n\n-->[gallery]<!-- /wp:shortcode\n\n--></div>\n<!-- /wp:group -->" ),
 
