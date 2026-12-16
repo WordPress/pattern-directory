@@ -684,6 +684,7 @@ const DISALLOWED_BLOCK_TYPES = array(
 	'core/nextpage',
 	'core/block', // Reusable blocks.
 	'core/pattern', // Splices in another registered pattern by slug on render.
+	'core/rss', // The directory doesn't fetch the feed, so it can't preview it.
 	'core/shortcode',
 	'core/template-part',
 );
