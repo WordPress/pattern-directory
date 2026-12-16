@@ -9,10 +9,6 @@ declare( strict_types = 1 );
 
 namespace WordPressdotorg\Pattern_Directory\Remote_Requests;
 
-add_filter( 'rest_endpoints', __NAMESPACE__ . '\remove_url_details_endpoint' );
-add_filter( 'pre_render_block', __NAMESPACE__ . '\skip_rss_block', 10, 2 );
-add_filter( 'pre_oembed_result', __NAMESPACE__ . '\skip_oembed_discovery', 20, 2 );
-
 /**
  * Removes the endpoint behind rich link previews in the editor.
  *
@@ -25,6 +21,7 @@ function remove_url_details_endpoint( array $endpoints ): array {
 
 	return $endpoints;
 }
+add_filter( 'rest_endpoints', __NAMESPACE__ . '\remove_url_details_endpoint' );
 
 /**
  * Renders the RSS block as nothing, as patterns can't use it.
@@ -37,6 +34,7 @@ function remove_url_details_endpoint( array $endpoints ): array {
 function skip_rss_block( ?string $pre_render, array $parsed_block ): ?string {
 	return 'core/rss' === $parsed_block['blockName'] ? '' : $pre_render;
 }
+add_filter( 'pre_render_block', __NAMESPACE__ . '\skip_rss_block', 10, 2 );
 
 /**
  * Embeds only from registered oEmbed providers.
@@ -53,3 +51,4 @@ function skip_oembed_discovery( $result, string $url ) {
 
 	return _wp_oembed_get_object()->get_provider( $url, array( 'discover' => false ) ) ? null : false;
 }
+add_filter( 'pre_oembed_result', __NAMESPACE__ . '\skip_oembed_discovery', 20, 2 );
