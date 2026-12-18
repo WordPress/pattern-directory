@@ -311,6 +311,14 @@ function get_tax_filter( $tax_query ) {
  * @param array  $data   Data to process.
  */
 function log_aborted_queries( $reason, $data ) {
+	// Pages past Jetpack's maximum offset are refused by design.
+	if ( 'search_refused_404' === $reason && $data instanceof WP_Query ) {
+		$per_page = min( (int) $data->get( 'posts_per_page' ), Jetpack_Search_Helper::get_max_posts_per_page() );
+		if ( absint( $data->get( 'paged' ) ) * $per_page > Jetpack_Search_Helper::get_max_offset() ) {
+			return;
+		}
+	}
+
 	if ( defined( 'WPORG_SANDBOXED' ) && WPORG_SANDBOXED ) {
 		wp_send_json_error( array( 'jetpack_search_abort - ' . $reason, $data ) );
 	} else {
